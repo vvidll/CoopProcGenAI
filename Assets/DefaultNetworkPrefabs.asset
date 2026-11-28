@@ -15,12 +15,12 @@ MonoBehaviour:
   IsDefault: 1
   List:
   - Override: 0
-    Prefab: {fileID: 9088538253226196516, guid: 63b13fa8060d5514ba626b56441e0dfc, type: 3}
+    Prefab: {fileID: 8786339129353415566, guid: a7380565408dee149b8d5e6e67a59908, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 2281610016954530015, guid: 332b68d7b02d74141ac28ffb7eed04de, type: 3}
+    Prefab: {fileID: 9088538253226196516, guid: 63b13fa8060d5514ba626b56441e0dfc, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}

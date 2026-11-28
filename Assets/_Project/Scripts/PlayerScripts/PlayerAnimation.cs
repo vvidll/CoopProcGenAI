@@ -6,16 +6,18 @@ namespace _Project.Scripts.PlayerScripts
     {
         [SerializeField] Animator playerAnimator;
 
+        float smoothTime = 0.5f;
+
         public void ChangeAnimationWalk(Vector3 move) 
         {
             if (move.x != 0 || move.z != 0) 
             {
-                playerAnimator.SetFloat("Blend", .25f);
+                playerAnimator.SetFloat("Blend", .25f, smoothTime, Time.deltaTime);
             }
 
             if (move.x == 0 && move.z == 0) 
             {
-                playerAnimator.SetFloat("Blend", 0f);
+                playerAnimator.SetFloat("Blend", 0f, smoothTime, Time.deltaTime);
             }
         }
 
@@ -23,7 +25,7 @@ namespace _Project.Scripts.PlayerScripts
         {
             if (move.z > 0 && Input.GetKey(KeyCode.LeftShift))
             {
-                playerAnimator.SetFloat("Blend", .5f);
+                playerAnimator.SetFloat("Blend", .5f, smoothTime, Time.deltaTime);
             }
         }
     }

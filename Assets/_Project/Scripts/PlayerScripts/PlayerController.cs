@@ -14,6 +14,9 @@ namespace _Project.Scripts.PlayerScripts
 
         [SerializeField] float speedMove = 2f;
 
+        [HideInInspector]
+        public bool isCanMove = false;
+
         private void Start()
         {
             inputActions = actionAsset.FindAction("Player/Move");
@@ -22,7 +25,12 @@ namespace _Project.Scripts.PlayerScripts
 
         void Update()
         {
+            Walk();
 
+        }
+
+        void Walk() 
+        {
             Vector2 inputVector = inputActions.ReadValue<Vector2>();
 
             Vector3 move = transform.TransformDirection(new Vector3(inputVector.x, 0f, inputVector.y));
