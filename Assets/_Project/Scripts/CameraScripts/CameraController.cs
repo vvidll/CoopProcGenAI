@@ -1,43 +1,45 @@
-using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-public class CameraController : MonoBehaviour
+namespace _Project.Scripts.CamerScripts
 {
-    [SerializeField] Transform playerBody;
-
-    [SerializeField] Camera camera;
-
-    [SerializeField] float sensivity = 100f;
-
-    float yRotation = 0f;
-
-    private void Awake()
+    public class CameraController : MonoBehaviour
     {
-        if (SceneManager.GetActiveScene().name == "GameScene") 
+        [SerializeField] Transform playerBody;
+
+        [SerializeField] Camera camera;
+
+        [SerializeField] float sensivity = 100f;
+
+        float yRotation = 0f;
+
+        private void Awake()
         {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            if (SceneManager.GetActiveScene().name == "GameScene")
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+            }
         }
-    }
 
-    private void Update()
-    {
-        RotateBody();
-    }
+        private void Update()
+        {
+            RotateBody();
+        }
 
-    public void RotateBody() 
-    {
-        float mouseX = Mouse.current.delta.x.ReadValue() * sensivity * Time.deltaTime;
-        float mouseY = Mouse.current.delta.y.ReadValue() * sensivity * Time.deltaTime;
+        public void RotateBody()
+        {
+            float mouseX = Mouse.current.delta.x.ReadValue() * sensivity * Time.deltaTime;
+            float mouseY = Mouse.current.delta.y.ReadValue() * sensivity * Time.deltaTime;
 
-        yRotation -= mouseY;
-        yRotation = Mathf.Clamp(yRotation, -50f, 50f);
+            yRotation -= mouseY;
+            yRotation = Mathf.Clamp(yRotation, -50f, 50f);
 
-        camera.transform.localRotation = Quaternion.Euler(yRotation, 0f, 0f);
+            camera.transform.localRotation = Quaternion.Euler(yRotation, 0f, 0f);
 
-        playerBody.Rotate(Vector3.up * mouseX);
-        
+            playerBody.Rotate(Vector3.up * mouseX);
+
+        }
     }
 }
