@@ -1,10 +1,9 @@
 using System.Text.RegularExpressions;
+using _Project.Scripts.UIScripts;
 using TMPro;
 using Unity.Netcode;
-using Unity.Netcode.Components;
 using Unity.Netcode.Transports.UTP;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace _Project.Scripts.NetworkingScripts
