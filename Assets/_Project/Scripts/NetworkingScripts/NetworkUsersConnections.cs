@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using Unity.Netcode;
+using UnityEditor.PackageManager;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace _Project.Scripts.NetworkingScripts
 {
@@ -49,19 +51,9 @@ namespace _Project.Scripts.NetworkingScripts
                 spawnIndex = NetworkManager.Singleton.ConnectedClientsIds.Count - 1;
             }
 
-            if (spawnIndex < pointsConnectionsUsers.Length)
-            {
-                Transform spawnPoint = pointsConnectionsUsers[spawnIndex];
+            if (SceneManager.GetActiveScene().name == "MenuScene")
+                SpawnPlayer(spawnIndex, clientId);
 
-                NetworkObject playerInstance = Instantiate(playerPrefab, spawnPoint.position, spawnPoint.rotation);
-
-                playerInstance.SpawnAsPlayerObject(clientId, destroyWithScene: false);
-            }
-
-            else
-            {
-                Debug.LogError("Lobby is fulled!");
-            }
         }
 
         public void OnClientDisconnected(ulong clientId)
@@ -85,6 +77,22 @@ namespace _Project.Scripts.NetworkingScripts
 
                 readyUsers[clientId] = currectStateIsReady;
             }
+        }
+
+        void SpawnPlayer(int spawnIndex, ulong clientId) 
+        {
+            if (spawnIndex < pointsConnectionsUsers.Length)
+            {
+                Transform spawnPoint = pointsConnectionsUsers[spawnIndex];
+
+                NetworkObject playerInstance = Instantiate(playerPrefab, spawnPoint.position, spawnPoint.rotation);
+
+                playerInstance.SpawnAsPlayerObject(clientId, destroyWithScene: false);
+            }
+
+            else
+                Debug.LogError("Lobby is fulled!");
+            
         }
 
         /// <summary>

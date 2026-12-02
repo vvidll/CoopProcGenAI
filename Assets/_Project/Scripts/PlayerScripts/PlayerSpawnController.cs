@@ -1,14 +1,21 @@
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace _Project.Scripts.PlayerScripts
 {
-    public class PlayerSpawnController : MonoBehaviour
+    public class PlayerSpawnController : NetworkBehaviour
     {
+        NetworkVariable<Vector3> spawnPosition = new NetworkVariable<Vector3>(
+            value: Vector3.zero,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Server
+            );
+
         [Header("AUTO SET reference in GameScene")]
         [SerializeField] GameObject spawnPointPlayer;
 
-        int countCheckPosition = 0;
+        bool isSpawnedPlayer = false;
 
         private void Update()
         {
@@ -18,41 +25,17 @@ namespace _Project.Scripts.PlayerScripts
             if (SceneManager.GetActiveScene().name == "GameScene" && spawnPointPlayer == null)
                 spawnPointPlayer = GameObject.FindGameObjectWithTag("PointSpawnPlayer");
 
-            DoubleCheckPosition();
-        }
-
-        /// <summary>
-        /// while idk why when player transition in the game scene, 
-        /// after first change position, his teleporting in another position
-        /// if do two check position and set them, become all ok
-        /// 
-        /// maybe this happens from SceneTransition.cs, or NetworkObject component in SceneTransition prefab
-        /// </summary>
-        void DoubleCheckPosition()
-        {
-            if (this.transform.position != spawnPointPlayer.transform.position && spawnPointPlayer != null
-        && countCheckPosition < 2)
+            // idk why first teleporting in new spawn point in GameScene,
+            // and then second teleporting in spawn point from MenuScene for Host
+            if (spawnPointPlayer != null && !isSpawnedPlayer)
             {
-                switch (countCheckPosition)
-                {
-                    case 0:
-                        this.transform.position = spawnPointPlayer.transform.position;
-                        Debug.Log($"The player is spawned! {this.transform.position} and\n {spawnPointPlayer.transform.position}");
+                spawnPosition.Value = spawnPointPlayer.transform.position;
 
-                        countCheckPosition = 1;
-                        break;
+                transform.position = spawnPosition.Value;
 
-                    case 1:
-                        this.transform.position = spawnPointPlayer.transform.position;
-                        Debug.Log($"The player is spawned! {this.transform.position} and\n {spawnPointPlayer.transform.position}");
-
-                        countCheckPosition = 2;
-                        break;
-
-
-                }
+                isSpawnedPlayer = true;
             }
-        }
 
+        }
     }
 }
