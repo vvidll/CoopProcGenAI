@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class CharacterSkinController : MonoBehaviour
 {
@@ -25,25 +24,25 @@ public class CharacterSkinController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Keyboard.current.digit1Key.wasPressedThisFrame)
+        if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             //ChangeMaterialSettings(0);
             ChangeEyeOffset(EyePosition.normal);
             ChangeAnimatorIdle("normal");
         }
-        if (Keyboard.current.digit2Key.wasPressedThisFrame)
+        if (Input.GetKeyDown(KeyCode.Alpha2))
         {
             //ChangeMaterialSettings(1);
             ChangeEyeOffset(EyePosition.angry);
             ChangeAnimatorIdle("angry");
         }
-        if (Keyboard.current.digit3Key.wasPressedThisFrame)
+        if (Input.GetKeyDown(KeyCode.Alpha3))
         {
             //ChangeMaterialSettings(2);
             ChangeEyeOffset(EyePosition.happy);
             ChangeAnimatorIdle("happy");
         }
-        if (Keyboard.current.digit4Key.wasPressedThisFrame)
+        if (Input.GetKeyDown(KeyCode.Alpha4))
         {
             //ChangeMaterialSettings(3);
             ChangeEyeOffset(EyePosition.dead);

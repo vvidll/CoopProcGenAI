@@ -10,7 +10,7 @@ namespace _Project.Scripts.ProceduralGenerationScripts
         [Header("NavMesh Surface")]
         [SerializeField] NavMeshSurface navMeshSurface;
 
-        [Header("Moduls Prefabs Array")]
+        [Header("Prefabs Array")]
         [SerializeField] GameObject[] modulsPrefabsArray;
 
         [Header("Center Point For Generate Map")]
@@ -27,8 +27,8 @@ namespace _Project.Scripts.ProceduralGenerationScripts
         [SerializeField] float padding = 2f;
 
         [Header("Max Count Spawned Prefabs")]
-        [SerializeField] int maxCountPrefabs = 20;
-        [SerializeField] int currentCountPrefabs = 0;
+        [SerializeField] int maxCount = 20;
+        [SerializeField] int currentCount = 0;
 
         [Header("Height For Spawn Prefabs")]
         [SerializeField] float yPosition = 0f;
@@ -37,19 +37,10 @@ namespace _Project.Scripts.ProceduralGenerationScripts
         [SerializeField] float minDistanceBetween = 1.5f;
 
         [Header("Count Free Point")]
-        [SerializeField] int countFreePointForSpawnModuls = 30;
+        [SerializeField] int countFreePoint = 30;
 
         [Header("Yes/No Rotation for Spawned Prefabs")]
         [SerializeField] bool needRotation = true;
-
-        bool isDoneBuildNavNesh = false;
-
-        [Header("Point Spawn Enemy")]
-        [SerializeField] Transform spawnEnemyPoint;
-
-        [Header("Enemy Prefab")]
-        [SerializeField] Transform enemyPefab;
-
         private void Awake()
         {
             StartCoroutine(GenerateCoroutine());
@@ -70,13 +61,13 @@ namespace _Project.Scripts.ProceduralGenerationScripts
 
             List<Vector3> spawnedPositions = new List<Vector3>();
 
-            for (; currentCountPrefabs < maxCountPrefabs; currentCountPrefabs++)
+            for (; currentCount < maxCount; currentCount++)
             {
                 Vector3 position = Vector3.zero;
                 bool found = false;
 
-                // find free points for spawn moduls
-                for (int freePoint = 0; freePoint < countFreePointForSpawnModuls; freePoint++)
+                // find free points
+                for (int freePoint = 0; freePoint < countFreePoint; freePoint++)
                 {
                     // take random point in map
                     position = new Vector3(
@@ -85,38 +76,34 @@ namespace _Project.Scripts.ProceduralGenerationScripts
                         Random.Range(minZ, maxZ));
 
                     bool tooClose = false;
-                    foreach (var spawned in spawnedPositions)
+                    foreach (var p in spawnedPositions)
                     {
                         // if too close -> enough 
-                        if (Vector3.Distance(spawned, position) < minDistanceBetween) { tooClose = true; break; }
+                        if (Vector3.Distance(p, position) < minDistanceBetween) { tooClose = true; break; }
                     }
 
-
-                    // if not too close we founded free place for spawn moduls
+                    // if not too close we founded free place for spawn prefab
                     if (!tooClose) { found = true; break; }
+
                 }
 
                 // if not founded free place, continue found
                 if (!found) continue;
 
-                GameObject spawnRandomModul = modulsPrefabsArray[Random.Range(0, modulsPrefabsArray.Length)];
+                GameObject spawnRandomnPrefab = modulsPrefabsArray[Random.Range(0, modulsPrefabsArray.Length)];
 
                 Quaternion rotation = needRotation ? Quaternion.Euler(0f, Random.Range(0f, 360f), 0f) : Quaternion.identity;
 
-                Instantiate(spawnRandomModul, position, rotation);
+                Instantiate(spawnRandomnPrefab, position, rotation);
 
                 spawnedPositions.Add(position);
 
                 yield return new WaitForSeconds(speedGenerate);
 
+
             }
 
             CreateNavMeshBake();
-
-            if (isDoneBuildNavNesh == true) 
-            {
-                Instantiate(enemyPefab, spawnEnemyPoint.position, spawnEnemyPoint.rotation);
-            }
         }
 
         /// <summary>
@@ -124,11 +111,9 @@ namespace _Project.Scripts.ProceduralGenerationScripts
         /// </summary>
         void CreateNavMeshBake()
         {
-            if (currentCountPrefabs == maxCountPrefabs && isDoneBuildNavNesh == false)
-            {
+            if (currentCount == maxCount)
                 navMeshSurface.BuildNavMesh();
-                isDoneBuildNavNesh = true;
-            }
         }
+
     }
 }
