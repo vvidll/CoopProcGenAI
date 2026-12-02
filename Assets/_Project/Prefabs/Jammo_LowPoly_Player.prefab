@@ -3390,7 +3390,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d5c0dc78f40c06c4e9356a3218da955b, type: 2}
+  - {fileID: 2100000, guid: bda22e6b95c1756458cbe014ccb8bd8a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5920,16 +5920,16 @@ GameObject:
   - component: {fileID: 340477815931686961}
   - component: {fileID: 6681672795101788129}
   - component: {fileID: 6442712351873490043}
-  - component: {fileID: 3140737003602729197}
   - component: {fileID: 5753053917829256170}
+  - component: {fileID: 3140737003602729197}
   - component: {fileID: 8980251367810887172}
   - component: {fileID: 1875799967302612523}
   - component: {fileID: 406665104939888159}
   - component: {fileID: 4897812038376286686}
   - component: {fileID: 6606166526911290627}
   m_Layer: 0
-  m_Name: Jammo_LowPoly
-  m_TagString: Untagged
+  m_Name: Jammo_LowPoly_Player
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6104,19 +6104,6 @@ MonoBehaviour:
   characterController: {fileID: 340477815931686961}
   speedMove: 2
   isCanMove: 0
---- !u!114 &3140737003602729197
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8786339129353415566}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15713f921d7ab9a4bba52b518405fce4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawnController
-  spawnPointPlayer: {fileID: 0}
 --- !u!114 &5753053917829256170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6144,6 +6131,20 @@ MonoBehaviour:
   AutoObjectParentSync: 0
   SyncOwnerTransformWhenParented: 0
   AllowOwnerToParent: 0
+--- !u!114 &3140737003602729197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8786339129353415566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15713f921d7ab9a4bba52b518405fce4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawnController
+  ShowTopMostFoldoutHeaderGroup: 1
+  spawnPointPlayer: {fileID: 0}
 --- !u!114 &8980251367810887172
 MonoBehaviour:
   m_ObjectHideFlags: 0
